@@ -1,127 +1,124 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bring Your Tumbler | Green Shipyard 2026</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-        .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
-        .gradient-text { background: linear-gradient(90deg, #10b981, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    </style>
+    <title>GHG Inventory Dashboard</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
 </head>
-<body class="bg-slate-50">
-
-    <nav class="sticky top-0 z-50 bg-slate-900/90 text-white backdrop-blur-md py-4 px-6 border-b border-slate-700">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="flex items-center gap-2">
-                <i class="fas fa-ship text-green-500 text-2xl"></i>
-                <span class="font-bold tracking-tighter text-xl italic uppercase">Green Shipyard <span class="text-green-500">2026</span></span>
-            </div>
-            <div class="hidden md:flex gap-8 text-sm font-medium">
-                <a href="#about" class="hover:text-green-400">Tentang</a>
-                <a href="#timeline" class="hover:text-green-400">Timeline</a>
-                <a href="#leaderboard" class="hover:text-green-400 font-bold">Leaderboard</a>
-            </div>
-        </div>
-    </nav>
-
-    <header class="relative bg-slate-900 text-white py-24 px-6 overflow-hidden">
-        <div class="absolute inset-0 opacity-20">
-            <img src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&q=80&w=2000" alt="Shipyard" class="w-full h-full object-cover">
-        </div>
-        <div class="max-w-4xl mx-auto relative z-10 text-center">
-            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">Ganti Plastik,<br><span class="gradient-text uppercase">Bawa Tumbler-mu!</span></h1>
-            <p class="text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl mx-auto">Membangun budaya kerja yang lebih bersih dan berkelanjutan di lingkungan galangan kapal kita. Mulai dari satu langkah sederhana.</p>
-            <a href="#leaderboard" class="bg-green-500 hover:bg-green-600 text-slate-900 font-bold px-8 py-4 rounded-full transition-all transform hover:scale-105 inline-block">Cek Peringkat Departemen</a>
-        </div>
-    </header>
-
-    <section class="py-12 px-6 -mt-12">
-        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
-            <div class="bg-white p-8 rounded-2xl shadow-xl border-b-4 border-blue-500">
-                <i class="fas fa-trash-alt text-blue-500 text-3xl mb-4"></i>
-                <h3 class="text-slate-500 uppercase text-xs font-bold tracking-widest">Target Reduksi</h3>
-                <p class="text-3xl font-extrabold">2.500+ Botol</p>
-                <p class="text-sm text-slate-400 mt-2">Estimasi pengurangan sampah plastik/bulan</p>
-            </div>
-            <div class="bg-white p-8 rounded-2xl shadow-xl border-b-4 border-green-500">
-                <i class="fas fa-users text-green-500 text-3xl mb-4"></i>
-                <h3 class="text-slate-500 uppercase text-xs font-bold tracking-widest">Partisipasi</h3>
-                <p class="text-3xl font-extrabold">10+ Divisi</p>
-                <p class="text-sm text-slate-400 mt-2">Seluruh departemen terlibat aktif</p>
-            </div>
-            <div class="bg-white p-8 rounded-2xl shadow-xl border-b-4 border-yellow-500">
-                <i class="fas fa-shield-alt text-yellow-500 text-3xl mb-4"></i>
-                <h3 class="text-slate-500 uppercase text-xs font-bold tracking-widest">Keamanan (FOD)</h3>
-                <p class="text-3xl font-extrabold">Zero Waste</p>
-                <p class="text-sm text-slate-400 mt-2">Mencegah benda asing di area operasional</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="leaderboard" class="py-20 px-6">
-        <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden">
-            <div class="bg-slate-900 p-8 text-white flex justify-between items-center">
-                <div>
-                    <h2 class="text-2xl font-bold italic">DEPARTEMEN TERBAIK</h2>
-                    <p class="text-slate-400 text-sm italic underline">Berdasarkan Tingkat Adopsi Tumbler (%)</p>
-                </div>
-                <i class="fas fa-trophy text-yellow-400 text-4xl"></i>
-            </div>
-            <div class="p-8 space-y-6">
-                <div>
-                    <div class="flex justify-between mb-2">
-                        <span class="font-bold">1. Produksi & Operasional</span>
-                        <span class="text-green-600 font-bold">88%</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-4">
-                        <div class="bg-green-500 h-4 rounded-full" style="width: 88%"></div>
-                    </div>
-                </div>
-                <div>
-                    <div class="flex justify-between mb-2">
-                        <span class="font-bold">2. Engineering / R&D</span>
-                        <span class="text-blue-600 font-bold">75%</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-4">
-                        <div class="bg-blue-500 h-4 rounded-full" style="width: 75%"></div>
-                    </div>
-                </div>
-                <div>
-                    <div class="flex justify-between mb-2">
-                        <span class="font-bold">3. Keuangan & Admin</span>
-                        <span class="text-slate-600 font-bold">62%</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-4">
-                        <div class="bg-slate-400 h-4 rounded-full" style="width: 62%"></div>
+<body>
+    <div class="container">
+        <h1>GHG Inventory Dashboard</h1>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Emissions</h5>
+                        <p class="card-text">3,250 MT CO₂e</p>
                     </div>
                 </div>
             </div>
-            <div class="bg-slate-50 p-6 text-center text-sm text-slate-500 border-t italic">
-                Data diperbarui setiap akhir minggu oleh Tim HSE / Sustainability.
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Scope 1</h5>
+                        <p class="card-text">1,000 MT CO₂e</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Scope 2</h5>
+                        <p class="card-text">1,200 MT CO₂e</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Scope 3</h5>
+                        <p class="card-text">1,050 MT CO₂e</p>
+                    </div>
+                </div>
             </div>
         </div>
-    </section>
-
-    <section class="bg-green-600 py-16 px-6 text-white text-center">
-        <h2 class="text-3xl font-extrabold mb-4 italic uppercase tracking-tighter">Mau Departemen Anda Menjadi Juara?</h2>
-        <p class="max-w-2xl mx-auto opacity-90 mb-8">Pastikan setiap anggota tim membawa tumbler dan didokumentasikan. Tingkat adopsi dihitung dari jumlah tumbler aktif dibandingkan total karyawan departemen.</p>
-        <div class="inline-block bg-white text-green-700 px-6 py-3 rounded-xl font-mono font-bold text-lg shadow-lg">
-            ( Σ Tumbler / Σ Karyawan ) x 100%
+        <h2>Monthly Trends</h2>
+        <canvas id="monthTrendChart"></canvas>
+        <h2>Progress Toward Targets</h2>
+        <div class="progress">
+            <div class="progress-bar bg-success" role="progressbar" style="width: 40%" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">2030 Target</div>
         </div>
-    </section>
-
-    <footer class="py-12 px-6 bg-slate-900 text-white text-center">
-        <div class="mb-8 opacity-50">
-            <i class="fas fa-ship text-3xl"></i>
+        <div class="progress">
+            <div class="progress-bar bg-success" role="progressbar" style="width: 20%" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">2050 Target</div>
         </div>
-        <p class="text-sm tracking-widest mb-2 font-bold uppercase">Green Shipyard Initiative 2026</p>
-        <p class="text-slate-400 text-xs uppercase italic">Commitment to a Sustainable Marine Industry</p>
-    </footer>
+        <h2>Visualizations</h2>
+        <canvas id="visualizationChart"></canvas>
+        <h2>Detailed Emissions Summary</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Emissions (MT CO₂e)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Energy</td>
+                    <td>1,500</td>
+                </tr>
+                <tr>
+                    <td>Transportation</td>
+                    <td>800</td>
+                </tr>
+                <tr>
+                    <td>Waste</td>
+                    <td>200</td>
+                </tr>
+                <tr>
+                    <td>Process Emissions</td>
+                    <td>750</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script>
+        // Monthly Trends Chart
+        var ctx1 = document.getElementById('monthTrendChart').getContext('2d');
+        var monthTrendChart = new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'CO₂ Emissions',
+                    data: [200, 250, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200],
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
 
+        // Visualization Chart
+        var ctx2 = document.getElementById('visualizationChart').getContext('2d');
+        var visualizationChart = new Chart(ctx2, {
+            type: 'pie',
+            data: {
+                labels: ['Scope 1', 'Scope 2', 'Scope 3'],
+                datasets: [{
+                    data: [1000, 1200, 1050],
+                    backgroundColor: ['rgba(255, 99, 132, 0.2)', 'rgba(54, 162, 235, 0.2)', 'rgba(255, 206, 86, 0.2)'],
+                }]
+            },
+        });
+    </script>
 </body>
 </html>
